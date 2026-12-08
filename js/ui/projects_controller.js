@@ -1,13 +1,9 @@
-// Projects slide: click a card to flip + expand + center it on the page
-// (FLIP technique -- measure the card's slot, fix it there, then animate its
-// geometry and a rotateY flip to the centered two-column detail face).
-// Clicking the X or the backdrop reverses the animation back to the slot.
-//
-// A small state machine guards against rapid/double clicks: open() only fires
-// from "closed", close() only from "opening"/"open", and teardown is idempotent
-// (guarded by state, removes its own listener, clears its timer) so extra
-// clicks during an animation are harmless no-ops rather than leaking stale
-// transitionend handlers that would sabotage the next open.
+/**
+ * Projects slide: click a card to flip + expand + center it on the page
+ * (FLIP technique -- measure the card's slot, fix it there, then animate its
+ * geometry and a rotateY flip to the centered two-column detail face).
+ * Clicking the X or the backdrop reverses the animation back to the slot.
+ */
 
 export function initProjects() {
     const grid = document.getElementById("projects-grid");
@@ -15,12 +11,12 @@ export function initProjects() {
 
     const cards = Array.from(grid.querySelectorAll(".project-card"));
 
-    let state = "closed";     // closed | opening | open | closing
-    let active = null;        // currently expanded card
-    let placeholder = null;   // holds the card's grid slot while it floats
+    let state = "closed";
+    let active = null;
+    let placeholder = null;
     let backdrop = null;
-    let endHandler = null;    // the transitionend handler registered by close()
-    let endTimer = null;      // safety-net timeout registered by close()
+    let endHandler = null;
+    let endTimer = null;
 
     function expandedRect() {
         const w = Math.min(900, window.innerWidth * 0.82);
@@ -41,7 +37,7 @@ export function initProjects() {
     }
 
     function open(card) {
-        if (state !== "closed") return; // ignore clicks mid-animation
+        if (state !== "closed") return;
         state = "opening";
         active = card;
 

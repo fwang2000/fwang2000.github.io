@@ -150,8 +150,7 @@
     display: block;
 }
 
-/* Logo chip: only on dark themes, where dark-ink logos (UBC navy,
-   Amazon wordmark) would otherwise vanish. Light themes show logos bare. */
+/* Night-theme logo background */
 body[data-theme="night"] .timeline-icon {
     display: inline-flex;
     align-items: center;
@@ -162,8 +161,7 @@ body[data-theme="night"] .timeline-icon {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 }
 
-/* Night-theme override: UBC's brand navy is illegible on the dark bg,
-   so lift it to a lighter periwinkle that keeps the blue family. */
+/* Night-theme UBC override */
 body[data-theme="night"] .ubc-text {
     color: #8FA9D0;
 }

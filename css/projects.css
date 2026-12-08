@@ -345,9 +345,6 @@ a.artifact-tile:hover {
     background-color: color-mix(in srgb, var(--card-text) 10%, transparent);
 }
 
-/* Full-width screenshot gallery (e.g. GameSetMatch): each tile spans the whole
-   artifacts column -- the width of one full row of tiles -- stacked in order
-   and scrolling within the column. */
 .project-artifacts-gallery {
     display: flex;
     flex-direction: column;

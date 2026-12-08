@@ -1,6 +1,7 @@
-// Toggles the edge fade on horizontally-scrollable timelines so a side only
-// fades when there is hidden content past it. Driven via the --fade-l /
-// --fade-r CSS variables consumed by .timeline-scroll's mask-image.
+/**
+ * Toggles the edge fade on horizontally-scrollable timelines
+ * so a side only fades when there is hidden content past it.
+ */
 
 const FADE = "2.5rem"; // fade width when a side is active
 
