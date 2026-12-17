@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Frank Wang - Blog</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/landing.css">
+        <link rel="stylesheet" href="css/effects.css">
+        <link rel="stylesheet" href="css/blog.css">
+        <script type="module" src="js/theme_modifier.js"></script>
+        <script type="module" src="js/theme_effects.js"></script>
+        <script type="module" src="js/blog.js"></script>
+    </head>
+    <body class="blog-page">
+        <header id="blog-nav-header">
+            <a class="sub-text-color" id="blog-name" href="index.html">FRANK WANG</a>
+            <nav id="blog-nav-bar">
+                <ul id="blog-nav-list">
+                    <li><a class="sub-text-color" href="index.html">HOME</a></li>
+                    <li><a class="sub-text-color blog-nav-current" href="blog.html">BLOG</a></li>
+                </ul>
+            </nav>
+            <div id="theme-modifier">
+                <button id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-options">
+                    <span class="sub-text-color" id="theme-toggle-label">CHOOSE THEME</span>
+                    <span class="sub-text-color" id="theme-toggle-icon" aria-hidden="true"></span>
+                </button>
+                <ul id="theme-options">
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="sunny">SUNNY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="rainy">RAINY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="cloudy">CLOUDY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="snowy">SNOWY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="night">NIGHT</button></li>
+                </ul>
+            </div>
+        </header>
+
+        <main id="blog-main">
+            <div id="blog-header">
+                <p class="blog-kicker">My Recent Posts</p>
+                <h1 class="main-text-color" id="blog-title">My Blog</h1>
+            </div>
+            <div id="blog-featured"></div>
+            <div id="blog-grid"></div>
+        </main>
+
+        <canvas id="theme-fx" aria-hidden="true"></canvas>
+    </body>
+</html>

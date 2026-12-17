@@ -1,0 +1,37 @@
+# Decap CMS configuration.
+# Push-based workflow: edit posts locally with `npx decap-server`, which writes
+# blog/posts.json in the working copy; then commit and push. No OAuth app or
+# proxy is needed. All posts live in one JSON file the blog reads at runtime.
+
+backend:
+  name: github
+  repo: fwang2000/fwang2000.github.io   # only used if you later enable live browser auth
+  branch: main
+
+# /admin uses the local decap-server proxy (no login). This is the push-based setup.
+local_backend: true
+
+media_folder: "assets/images/blog"   # uploaded images are committed here
+public_folder: "/assets/images/blog" # absolute URL stored in the post data
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    files:
+      - name: "posts"
+        label: "Posts"
+        file: "blog/posts.json"
+        format: "json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Slug (URL id, e.g. hello-world)", name: "slug", widget: "string" }
+              - { label: "Date", name: "date", widget: "datetime", format: "DD MMMM YYYY", date_format: "DD MMMM YYYY", time_format: false }
+              - { label: "Category", name: "category", widget: "string", default: "Meta" }
+              - { label: "Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Body", name: "body", widget: "markdown" }

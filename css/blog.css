@@ -1,0 +1,316 @@
+/* Blog: standalone scrolling pages (index grid + per-post subpages). Reuses the
+   site theme variables, theme picker and weather canvas. One tunable accent. */
+
+.blog-page {
+    --blog-accent: #d9536b;
+
+    height: auto;
+    min-height: 100vh;
+    background-color: var(--background-color);
+    transition: background-color 500ms ease;
+    overflow-y: auto;
+}
+
+/* --- Top nav --- */
+#blog-nav-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2vh 4vw;
+    box-sizing: border-box;
+}
+
+#blog-name {
+    font-family: geologica-bold;
+    letter-spacing: 0.2em;
+    font-size: 1rem;
+}
+
+#blog-nav-bar { margin-left: auto; }
+
+#blog-nav-list {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#blog-nav-list a {
+    font-family: geologica-bold;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+}
+
+.blog-nav-current { color: var(--main-text-color); }
+
+/* --- Index header --- */
+#blog-main {
+    width: min(92vw, 64rem);
+    margin: 0 auto;
+    padding: 2vh 0 10vh;
+}
+
+#blog-header {
+    text-align: center;
+    margin-bottom: clamp(1.2rem, 3vh, 2rem);
+}
+
+.blog-kicker {
+    font-family: geologica-bold;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--blog-accent);
+    margin: 0 0 0.5rem;
+}
+
+#blog-title {
+    font-family: capriola;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin: 0;
+}
+
+/* --- Post grid --- */
+#blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Narrow-screen fallbacks (3-up is desktop; the viewport-fit targets desktop). */
+@media (max-width: 48rem) {
+    #blog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 30rem) {
+    #blog-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Featured hero: newest post, photo (2fr) + details (1fr) --- */
+#blog-featured { margin-bottom: 1.5rem; }
+
+.blog-featured {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+    border: 1px solid color-mix(in srgb, var(--sub-text-color) 30%, transparent);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--main-text-color) 4%, var(--background-color));
+    text-decoration: none;
+    transition: transform 200ms ease, box-shadow 200ms ease,
+                border-color 500ms ease, background-color 500ms ease;
+}
+
+.blog-featured:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--main-text-color) 20%, transparent);
+}
+
+/* Media min-height drives the hero size so header + hero fit one screen. */
+.blog-featured-media { min-height: clamp(14rem, 46vh, 26rem); }
+
+.blog-featured-media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Fill the cell but keep the placeholder's flex centering for the label. */
+.blog-featured-media > .blog-card-image--placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.blog-featured-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: clamp(1.4rem, 3vh, 2.4rem) clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.blog-featured-badge {
+    align-self: flex-start;
+    font-family: geologica-bold;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--blog-accent);
+    padding: 0.3rem 0.75rem;
+    border-radius: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.blog-featured-title {
+    font-family: capriola;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0 0 0.4rem;
+}
+
+.blog-featured-excerpt {
+    font-family: mali-italic;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 1.1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 48rem) {
+    .blog-featured { grid-template-columns: 1fr; }
+    .blog-featured-media { min-height: clamp(12rem, 30vh, 18rem); }
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid color-mix(in srgb, var(--sub-text-color) 30%, transparent);
+    border-radius: 0.4rem;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--main-text-color) 4%, var(--background-color));
+    text-decoration: none;
+    transition: transform 200ms ease, box-shadow 200ms ease,
+                border-color 500ms ease, background-color 500ms ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--main-text-color) 18%, transparent);
+}
+
+.blog-card-image {
+    width: 100%;
+    /* Bigger than before; the featured hero is the viewport-fit row now. */
+    height: clamp(10rem, 24vh, 18rem);
+    object-fit: cover;
+    display: block;
+}
+
+.blog-card-image--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--blog-accent) 55%, var(--background-color)),
+        color-mix(in srgb, var(--sub-text-color) 45%, var(--background-color)));
+}
+
+.blog-card-image--placeholder span {
+    font-family: geologica-bold;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0.85;
+}
+
+.blog-card-body { padding: 1.1rem 1.3rem 1.3rem; }
+
+.blog-card-meta {
+    font-family: geologica-bold;
+    font-size: 0.8rem;
+    color: var(--blog-accent);
+    margin: 0 0 0.6rem;
+}
+
+.blog-card-meta span { opacity: 0.85; }
+
+.blog-card-title {
+    font-family: capriola;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0 0 0.7rem;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-card-excerpt {
+    font-family: mali-italic;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-card-readmore {
+    font-family: geologica-bold;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+.blog-card:hover .blog-card-readmore {
+    text-decoration: underline;
+}
+
+/* --- Post subpage --- */
+#blog-article-main {
+    width: min(92vw, 44rem);
+    margin: 0 auto;
+    padding: 2vh 0 12vh;
+}
+
+.blog-back {
+    display: inline-block;
+    font-family: geologica-bold;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+}
+
+.blog-back:hover { color: var(--main-text-color); }
+
+.blog-article-title {
+    font-family: capriola;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.15;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.blog-article-hero {
+    width: 100%;
+    aspect-ratio: 2;
+    border-radius: 0.5rem;
+    margin-bottom: 2.5rem;
+    object-fit: cover;
+    display: block;
+}
+
+/* No-image hero: keep the placeholder label centered (beats display:block). */
+.blog-article-hero.blog-card-image--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-article-body p {
+    font-family: mali-italic;
+    color: var(--sub-text-color);
+    font-size: 1.1rem;
+    line-height: 1.85;
+    margin: 0 0 1.4rem;
+    transition: color 500ms ease;
+}
+
+.blog-article-body h2,
+.blog-article-body h3 {
+    font-family: capriola;
+    color: var(--main-text-color);
+    transition: color 500ms ease;
+}
+
+.blog-article-body a {
+    color: var(--blog-accent);
+    text-decoration: underline;
+}

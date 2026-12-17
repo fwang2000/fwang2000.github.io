@@ -1,0 +1,12 @@
+{
+  "posts": [
+    {
+      "category": "POST",
+      "title": "Hello World",
+      "slug": "hello-world",
+      "date": "17 December 2026",
+      "excerpt": "First post",
+      "body": "SOMETHING SOMETHING SOMETHING"
+    }
+  ]
+}

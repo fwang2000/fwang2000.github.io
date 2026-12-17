@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Frank Wang - Blog</title>
+        <link rel="stylesheet" href="../css/base.css">
+        <link rel="stylesheet" href="../css/landing.css">
+        <link rel="stylesheet" href="../css/effects.css">
+        <link rel="stylesheet" href="../css/blog.css">
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script type="module" src="../js/theme_modifier.js"></script>
+        <script type="module" src="../js/theme_effects.js"></script>
+        <script type="module" src="../js/blog_post.js"></script>
+    </head>
+    <body class="blog-page">
+        <header id="blog-nav-header">
+            <a class="sub-text-color" id="blog-name" href="../index.html">FRANK WANG</a>
+            <nav id="blog-nav-bar">
+                <ul id="blog-nav-list">
+                    <li><a class="sub-text-color" href="../index.html">HOME</a></li>
+                    <li><a class="sub-text-color blog-nav-current" href="../blog.html">BLOG</a></li>
+                </ul>
+            </nav>
+            <div id="theme-modifier">
+                <button id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-options">
+                    <span class="sub-text-color" id="theme-toggle-label">CHOOSE THEME</span>
+                    <span class="sub-text-color" id="theme-toggle-icon" aria-hidden="true"></span>
+                </button>
+                <ul id="theme-options">
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="sunny">SUNNY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="rainy">RAINY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="cloudy">CLOUDY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="snowy">SNOWY</button></li>
+                    <li><button class="theme-option sub-text-color" type="button" data-theme-value="night">NIGHT</button></li>
+                </ul>
+            </div>
+        </header>
+
+        <main id="blog-article-main">
+            <a class="blog-back sub-text-color" href="../blog.html">&larr; Back to blog</a>
+            <article class="blog-article">
+                <p class="blog-card-meta" id="post-meta"></p>
+                <h1 class="blog-article-title main-text-color" id="post-title"></h1>
+                <div class="blog-article-hero" id="post-hero" hidden></div>
+                <div class="blog-article-body" id="post-body"></div>
+            </article>
+        </main>
+
+        <canvas id="theme-fx" aria-hidden="true"></canvas>
+    </body>
+</html>
